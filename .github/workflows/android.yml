@@ -24,11 +24,14 @@ jobs:
           java-version: 17
           cache: gradle
 
-      - name: Engine tests
-        run: ./gradlew --no-daemon :engine:test
-
-      - name: Build debug APK
-        run: ./gradlew --no-daemon :app:assembleDebug
+      # Retries only cover flaky downloads; a real compile or test failure fails all three tries.
+      - name: Engine tests + debug APK
+        run: |
+          for i in 1 2 3; do
+            ./gradlew --no-daemon :engine:test :app:assembleDebug && exit 0
+            echo "Attempt $i failed; retrying in 30 s"; sleep 30
+          done
+          exit 1
 
       - uses: actions/upload-artifact@v5
         with:
