@@ -1,0 +1,57 @@
+name: Android build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+
+      - name: Engine tests
+        run: ./gradlew --no-daemon :engine:test
+
+      - name: Build debug APK
+        run: ./gradlew --no-daemon :app:assembleDebug
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ab-roll-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+
+      - name: Upload test reports
+        if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: test-reports
+          path: engine/build/reports/tests/
+
+      # A fixed download link for the phone: .../releases/download/dev-build/ab-roll-dev.apk
+      - name: Publish rolling dev build
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk ab-roll-dev.apk
+          gh release delete dev-build --yes --cleanup-tag || true
+          gh release create dev-build ab-roll-dev.apk \
+            --prerelease \
+            --target "$GITHUB_SHA" \
+            --title "Development build (${GITHUB_SHA::7})" \
+            --notes "Automatic debug build of \`${GITHUB_REF_NAME}\` at ${GITHUB_SHA::7}. Install on Android 10+ (allow 'install unknown apps')."

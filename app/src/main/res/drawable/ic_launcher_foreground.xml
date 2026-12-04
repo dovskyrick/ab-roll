@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A-roll frame (big rounded rect) with two B-roll tiles beside a subject. 108dp adaptive canvas. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="3"
+        android:pathData="M30,38 h48 a4,4 0 0 1 4,4 v24 a4,4 0 0 1 -4,4 h-48 a4,4 0 0 1 -4,-4 v-24 a4,4 0 0 1 4,-4 z" />
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M54,44 a5,5 0 1 1 0,10 a5,5 0 1 1 0,-10 z M45,70 a9,9 0 0 1 18,0 z" />
+    <path android:fillColor="#FF4FC3F7" android:pathData="M31,43 h12 v9 h-12 z" />
+    <path android:fillColor="#FFFFB74D" android:pathData="M66,55 h11 v11 h-11 z" />
+</vector>
