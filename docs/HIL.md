@@ -6,13 +6,15 @@ Your role: **decide, test on a real phone, and approve or reject each gate.** Cl
 
 ---
 
+> **Progress:** §0 decisions are made (Apache-2.0, name `ab-roll`, package `io.github.dovskyrick.abroll`, builds on GitHub Actions). M0–M3 are ready for you to test. Follow **[HIL-02](HIL-02-first-device-test.md)**.
+
 ## 0. Before We Start (one-time)
 
 - [ ] **Phone:** an Android 10+ device with USB debugging on. Write down the model here: `__________`
 - [ ] **Test kit:** a 30–60 s talking-head video with music or speech peaks, 6 photos (mix portrait and landscape), and 3 short clips (2–8 s).
-- [ ] **Decide the license:** Apache-2.0 (proposed) or GPL-3.0.
-- [ ] **Decide the app name and package id:** `com.______.abroll`
-- [ ] Install Android Studio, or just `adb`, to sideload APKs from CI.
+- [x] **Decide the license:** Apache-2.0.
+- [x] **Decide the app name and package id:** `ab-roll`, `io.github.dovskyrick.abroll`
+- [x] Builds come from GitHub Actions. Install the APK directly on the phone; no PC is needed (see HIL-02).
 
 ---
 
